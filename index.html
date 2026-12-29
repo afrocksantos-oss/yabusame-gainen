@@ -225,5 +225,20 @@ footer{font-size:12px;color:#777;line-height:1.7;text-align:center;margin-top:24
 毎週土曜・日曜の朝に更新予定。
 </footer>
 </main>
+<style>#monthTabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}#monthTabs button{padding:8px 16px;border:1px solid #b03a2e;background:transparent;color:#b03a2e;border-radius:999px;cursor:pointer;font-size:15px}#monthTabs button.active{background:#b03a2e;color:#fff}</style>
+<div id="monthTabs"></div>
+<script>
+(function(){
+ var cards=[].slice.call(document.querySelectorAll('.card'));
+ var months={};
+ cards.forEach(function(c){var d=c.querySelector('.date');var m=d?d.textContent.match(/(\d{4})年(\d{1,2})月/):null;var k=m?m[1]+'年'+m[2]+'月':'その他';c.dataset.month=k;(months[k]=months[k]||[]).push(c);});
+ var keys=Object.keys(months);
+ var tabs=document.getElementById('monthTabs');
+ var firstCard=cards[0];
+ if(firstCard) firstCard.parentNode.insertBefore(tabs,firstCard);
+ function show(k,btn){cards.forEach(function(c){c.style.display=(k==='すべて'||c.dataset.month===k)?'':'none';});[].forEach.call(tabs.children,function(b){b.classList.toggle('active',b===btn);});}
+ ['すべて'].concat(keys).forEach(function(k,i){var b=document.createElement('button');b.textContent=k;b.onclick=function(){show(k,b);};tabs.appendChild(b);if(i===1||(keys.length===0&&i===0))show(k,b);});
+})();
+</script>
 </body>
 </html>
